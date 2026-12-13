@@ -111,10 +111,10 @@ export function ContactForm({ lang }: ContactFormProps) {
       setContact('');
       setMessage('');
       setSubmitState('success-live');
-    
+  
     } catch (error) {
       console.error('Contact form error:', error);
-    
+
       setSubmitState('error');
       setErrorMessage(
         lang === 'fa'
@@ -122,6 +122,7 @@ export function ContactForm({ lang }: ContactFormProps) {
           : 'Unable to connect to the server. Please try again.'
       );
     }
+  };
 
   return (
     <div className="space-y-8">
