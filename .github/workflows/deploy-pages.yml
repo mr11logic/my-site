@@ -1,3 +1,4 @@
+
 name: Deploy to GitHub Pages
 
 on:
@@ -18,31 +19,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
-          cache: npm
+          package-manager-cache: false
 
-      - name: Install
-        run: npm ci --legacy-peer-deps || npm install --legacy-peer-deps
-
-      - name: Build
-        env:
-          # Project page: https://USER.github.io/REPO/  →  /REPO/
-          # User site:     https://USER.github.io/      →  /
-          VITE_BASE: /${{ github.event.repository.name }}/
-          # Optional: n8n production webhook (form on static host)
-          VITE_N8N_WEBHOOK_URL: ${{ secrets.VITE_N8N_WEBHOOK_URL }}
-        run: npm run build
-
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Install
+      - name: Install dependencies
         run: npm install --legacy-peer-deps
 
       - name: Build
@@ -51,6 +37,10 @@ jobs:
           VITE_N8N_WEBHOOK_URL: ${{ secrets.VITE_N8N_WEBHOOK_URL }}
         run: npm run build
 
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
   deploy:
     needs: build
@@ -59,5 +49,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Deploy
+        id: deployment
         uses: actions/deploy-pages@v4
