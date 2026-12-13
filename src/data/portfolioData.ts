@@ -165,7 +165,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'telegram-support-bot',
     category: 'bots-ai',
     year: '2026',
-    image: '/src/assets/images/project_telegram_bot_1796843322976.jpg',
+    image: `${import.meta.env.BASE_URL}src/assets/images/project_telegram_bot_1796843322976.jpg`,
     imageAlt: {
       fa: 'رابط کاربری بات تلگرام روی موبایل در محیط کاری مینیمال',
       en: 'Smartphone displaying a dark teal messaging bot interface beside a mechanical keyboard',
@@ -199,7 +199,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'n8n-lead-pipeline',
     category: 'automation',
     year: '2026',
-    image: '/src/assets/images/project_n8n_automation_1796843321598.jpg',
+    image: `${import.meta.env.BASE_URL}src/assets/images/project_n8n_automation_1796843321598.jpg`,
     imageAlt: {
       fa: 'نمای ایزومتریک از گره‌های متصل اتوماسیون n8n در رنگ سبزآبی تیره',
       en: 'Isometric visualization of modular dark teal automation workflow nodes connected by turquoise lines',
@@ -235,7 +235,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'java-inventory-api',
     category: 'web-backend',
     year: '2025',
-    image: '/src/assets/images/project_backend_java_1796843321765.jpg',
+    image: `${import.meta.env.BASE_URL}src/assets/images/project_backend_java_1796843321765.jpg`,
     imageAlt: {
       fa: 'سخت‌افزار سرور و مانیتور با نمودارهای معماری بک‌اند در طیف سبزآبی',
       en: 'Brushed aluminum server modules next to a monitor displaying clean teal architectural grid lines',
