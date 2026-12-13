@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #071418;
+    --bg-surface: #0b1f25;
+    --bg-surface-hover: #0f2931;
+    --border-subtle: rgba(148, 210, 206, 0.11);
+    --border-hover: rgba(45, 212, 191, 0.3);
+    --text-primary: #eaf4f4;
+    --text-secondary: #98b5b9;
+    --text-muted: #698b90;
+    --accent-turquoise: #2dd4bf;
+    --accent-turquoise-soft: #5eead4;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  html[lang="fa"] body {
+    font-family: "Vazirmatn", "DM Sans", system-ui, sans-serif;
+  }
+
+  html[lang="en"] body {
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+
+  html[lang="en"] .font-display {
+    font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  }
+
+  html[lang="fa"] .font-display {
+    font-family: "Vazirmatn", system-ui, sans-serif;
+  }
+
+  .font-mono-code {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom subtle scrollbar matching Dark Teal theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071418;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #163740;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1f4c58;
+}
