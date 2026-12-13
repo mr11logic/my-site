@@ -72,14 +72,29 @@ export function ContactForm({ lang }: ContactFormProps) {
     const isDirectN8n = Boolean(staticWebhook?.trim());
 
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(isDirectN8n ? payload : {
+    const requestBody = isDirectN8n
+      ? new URLSearchParams({
+          source: payload.source,
+          name: payload.name,
+          contact: payload.contact,
+          message: payload.message,
+          lang: payload.lang,
+          submittedAt: payload.submittedAt,
+        })
+      : JSON.stringify({
           name: trimmedName,
           contact: trimmedContact,
           message: trimmedMessage,
           lang,
+        });
+    
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      ...(isDirectN8n ? {} : {
+        headers: { 'Content-Type': 'application/json' },
+      }),
+      body: requestBody,
+    });
         }),
       });
 
