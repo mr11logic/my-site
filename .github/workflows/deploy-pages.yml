@@ -37,10 +37,20 @@ jobs:
           VITE_N8N_WEBHOOK_URL: ${{ secrets.VITE_N8N_WEBHOOK_URL }}
         run: npm run build
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+
+      - uses: actions/setup-node@v4
         with:
-          path: dist
+          node-version: '22'
+
+      - name: Install
+        run: npm install --legacy-peer-deps
+
+      - name: Build
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+          VITE_N8N_WEBHOOK_URL: ${{ secrets.VITE_N8N_WEBHOOK_URL }}
+        run: npm run build
+
 
   deploy:
     needs: build
