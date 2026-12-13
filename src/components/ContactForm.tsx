@@ -63,84 +63,65 @@ export function ContactForm({ lang }: ContactFormProps) {
       submittedAt: new Date().toISOString(),
     };
 
-    // On static hosts (e.g. GitHub Pages) use VITE_N8N_WEBHOOK_URL.
-    // On Node/Express host, /api/contact is preferred (keeps webhook private).
+        // On static hosts (e.g. GitHub Pages) use VITE_N8N_WEBHOOK_URL.
+        // On Node/Express host, /api/contact is preferred (keeps webhook private).
+    
     const staticWebhook = (import.meta as any).env?.VITE_N8N_WEBHOOK_URL as
       | string
       | undefined;
-    const endpoint = staticWebhook?.trim() || '/api/contact';
-    const isDirectN8n = Boolean(staticWebhook?.trim());
-
-    try {
-    const requestBody = isDirectN8n
-      ? new URLSearchParams({
-          source: payload.source,
-          name: payload.name,
-          contact: payload.contact,
-          message: payload.message,
-          lang: payload.lang,
-          submittedAt: payload.submittedAt,
-        })
-      : JSON.stringify({
-          name: trimmedName,
-          contact: trimmedContact,
-          message: trimmedMessage,
-          lang,
-        });
     
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      ...(isDirectN8n ? {} : {
-        headers: { 'Content-Type': 'application/json' },
-      }),
-      body: requestBody,
-    });
-        }),
+    const endpoint = staticWebhook?.trim();
+    
+    if (!endpoint) {
+      setSubmitState('error');
+      setErrorMessage(
+        lang === 'fa'
+          ? 'آدرس سرویس ارسال پیام تنظیم نشده است.'
+          : 'Contact service is not configured.'
+      );
+      return;
+    }
+    
+    try {
+      const requestBody = new URLSearchParams({
+        source: payload.source,
+        name: payload.name,
+        contact: payload.contact,
+        message: payload.message,
+        lang: payload.lang,
+        submittedAt: payload.submittedAt,
       });
-
-      if (isDirectN8n) {
-        if (!response.ok) {
-          setSubmitState('error');
-          setErrorMessage(
-            lang === 'fa'
-              ? 'خطایی در ارسال رخ داد. لطفاً مستقیم در تلگرام پیام دهید.'
-              : 'Something went wrong. Please message me directly on Telegram.'
-          );
-          return;
-        }
-        setName('');
-        setContact('');
-        setMessage('');
-        setSubmitState('success-live');
-        return;
+    
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: requestBody,
+      });
+    
+      if (!response.ok) {
+        throw new Error(`Webhook returned ${response.status}`);
       }
-
+    
       const data = await response.json();
-
-      if (!response.ok || !data.ok) {
-        setSubmitState('error');
-        setErrorMessage(
-          data.error ||
-            (lang === 'fa'
-              ? 'خطایی در ارسال رخ داد. لطفاً مستقیم در تلگرام پیام دهید.'
-              : 'Something went wrong. Please message me directly on Telegram.')
-        );
-        return;
+    
+      if (!data.ok) {
+        throw new Error('Webhook rejected the message');
       }
-
+    
       setName('');
       setContact('');
       setMessage('');
-      setSubmitState(data.mode === 'preview' ? 'success-preview' : 'success-live');
-    } catch {
+      setSubmitState('success-live');
+    
+    } catch (error) {
+      console.error('Contact form error:', error);
+    
       setSubmitState('error');
       setErrorMessage(
         lang === 'fa'
           ? 'ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.'
-          : 'Network error reaching the server. Please try again.'
+          : 'Unable to connect to the server. Please try again.'
       );
     }
-  };
 
   return (
     <div className="space-y-8">
