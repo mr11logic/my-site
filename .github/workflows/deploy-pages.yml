@@ -67,8 +67,11 @@ jobs:
           npm run build
 
       # 5. بررسی خروجی Build
-      - name: Verify build output
-        run: test -f dist/index.html
+      - name: Verify build output and custom domain
+        run: |
+          test -f dist/index.html
+          test -f dist/CNAME
+          grep -Fxq 'alirafi.ir' dist/CNAME
 
       # 6. آپلود فایل‌های سایت
       - name: Upload GitHub Pages artifact
