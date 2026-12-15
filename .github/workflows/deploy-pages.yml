@@ -41,7 +41,7 @@ jobs:
       # 4. ساخت نسخه Production
       - name: Build project
         env:
-          VITE_BASE: /my-site/
+          VITE_BASE: /
           VITE_N8N_WEBHOOK_URL: ${{ secrets.VITE_N8N_WEBHOOK_URL }}
         run: npm run build
 
