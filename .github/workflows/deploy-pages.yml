@@ -42,8 +42,29 @@ jobs:
       - name: Build project
         env:
           VITE_BASE: /
-          VITE_N8N_WEBHOOK_URL: ${{ secrets.VITE_N8N_WEBHOOK_URL }}
-        run: npm run build
+          VITE_N8N_WEBHOOK_URL: ${{ vars.VITE_N8N_WEBHOOK_URL || secrets.VITE_N8N_WEBHOOK_URL }}
+        run: |
+          if [ -z "$VITE_N8N_WEBHOOK_URL" ]; then
+            echo "::error::Missing VITE_N8N_WEBHOOK_URL"
+            exit 1
+          fi
+      
+          case "$VITE_N8N_WEBHOOK_URL" in
+            https://*/webhook/*) ;;
+            *)
+              echo "::error::Use HTTPS Production Webhook URL"
+              exit 1
+              ;;
+          esac
+      
+          case "$VITE_N8N_WEBHOOK_URL" in
+            *"/webhook-test/"*)
+              echo "::error::Use Production URL, not Test URL"
+              exit 1
+              ;;
+          esac
+      
+          npm run build
 
       # 5. بررسی خروجی Build
       - name: Verify build output
