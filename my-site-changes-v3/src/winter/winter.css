@@ -1,0 +1,43 @@
+/* لایه زمستانی: فقط تزئینی، بدون تغییر در چیدمان */
+.winter-layer { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; contain: strict; }
+.winter-snow { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.winter-frost { position: absolute; width: clamp(110px, 17vw, 240px); aspect-ratio: 1;
+  background: radial-gradient(circle at 0 0, rgba(234,244,244,.09), transparent 68%);
+  -webkit-mask-image: radial-gradient(circle at 0 0, #000 15%, transparent 72%);
+  mask-image: radial-gradient(circle at 0 0, #000 15%, transparent 72%); }
+.winter-frost svg { width: 100%; height: 100%; fill: none; stroke: #eaf4f4; stroke-width: .6; opacity: .15; }
+.winter-frost--tl { top: 0; left: 0; }
+.winter-frost--br { bottom: 0; right: 0; transform: rotate(180deg); }
+
+.winter-lights { position: absolute; top: 0; inset-inline: 0; display: flex; justify-content: space-around; }
+.winter-lights i { width: 3px; height: 4px; margin-top: 2px; border-radius: 50%; background: #5eead4;
+  box-shadow: 0 0 7px 2px rgba(45,212,191,.45); opacity: .55; animation: winter-glow 5s ease-in-out infinite; }
+.winter-lights i:nth-child(even) { margin-top: 5px; background: #eaf4f4; animation-delay: -2.5s; }
+.winter-lights i:nth-child(3n) { animation-delay: -1.2s; }
+@keyframes winter-glow { 50% { opacity: .2; } }
+
+/* برف نشسته روی لبه بالای کارت‌ها و خط پاورقی */
+html.winter-caps :is(#about, #contact) .rounded-xl,
+html.winter-caps #projects button.group,
+html.winter-caps #projects [role="tablist"],
+html.winter-caps main footer { position: relative; }
+html.winter-caps :is(#about, #contact) .rounded-xl::before,
+html.winter-caps #projects button.group::before,
+html.winter-caps #projects [role="tablist"]::before,
+html.winter-caps main footer::before,
+html.winter-caps header::after,
+html.winter-caps [role="dialog"] > *::before {
+  content: ""; position: absolute; top: -6px; left: 10px; right: 10px; height: 10px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%2710%27%20viewBox%3D%270%200%20220%2010%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23eaf4f4%27%20d%3D%27M0%207C10%206%2014%203%2028%203s20%203%2034%203%2016-4%2032-4%2020%204%2036%204%2018-3%2032-3%2020%203%2034%203%2016%201%2024%201v1C190%209%20170%207.500%20140%208.500S90%207.500%2060%208.500%2020%207.500%200%209Z%27/%3E%3C/svg%3E") repeat-x 0 0 / 220px 10px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 55%, rgba(0,0,0,.35) 75%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 55%, rgba(0,0,0,.35) 75%, #000 88%, transparent);
+  opacity: .62; pointer-events: none; }
+html.winter-caps #projects button.group:nth-child(even)::before { background-position-x: 90px; right: 28%; }
+html.winter-caps header::after { top: auto; bottom: -2px; left: 0; right: 0; opacity: .4; }
+/* مودال اسکرول‌شونده است، پس برف داخل لبه می‌ماند */
+html.winter-caps [role="dialog"] > *::before { top: -2px; left: 16px; right: 16px; }
+
+@media (max-width: 640px) { .winter-lights i:nth-child(n+11) { display: none; } .winter-frost { opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .winter-lights i { animation: none !important; } }
+@media print { .winter-layer { display: none; } }
